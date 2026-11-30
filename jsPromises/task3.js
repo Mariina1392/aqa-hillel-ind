@@ -1,6 +1,8 @@
-async function getTodos() {
+const baseUrl = 'https://jsonplaceholder.typicode.com';
+
+async function getTodoById(id) {
     try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/todos/1');  
+        const response = await fetch(`${baseUrl}/todos/${id}`);
         const todo = await response.json();
         return todo;
     } catch (error) {
@@ -9,9 +11,9 @@ async function getTodos() {
     }
 }
 
-async function getUsers() {
+async function getUserById(id) {
     try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/users/1');
+        const response = await fetch(`${baseUrl}/users/${id}`);
         const user = await response.json();
         return user;
     } catch (error) {
@@ -19,7 +21,8 @@ async function getUsers() {
         throw error;
     }
 }
-Promise.all([getTodos(), getUsers()])
+
+Promise.all([getTodoById(1), getUserById(1)])
     .then(([todo, user]) => {
         console.log('Todo:', todo);
         console.log('User:', user);
@@ -27,11 +30,11 @@ Promise.all([getTodos(), getUsers()])
     .catch(error => {
         console.error('Error:', error);
     });
-    
-Promise.race([getTodos(), getUsers()])  
-    .then((result) => {
+
+Promise.race([getTodoById(1), getUserById(1)])
+    .then(result => {
         console.log('First resolved:', result);
-    }) 
-    .catch((error) => { 
+    })
+    .catch(error => {
         console.error('Error:', error);
     });

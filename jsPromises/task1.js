@@ -1,8 +1,8 @@
-function showText(text, delay) {
+function printWithDelay(text, delay) {
     setTimeout(() => {
         console.log(text);
     }, delay);
 }
 
-showText("Hello", 1000);
-showText("World", 2000);
+printWithDelay("Hello", 1000);
+printWithDelay("World", 2000);
